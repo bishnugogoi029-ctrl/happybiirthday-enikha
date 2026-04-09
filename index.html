@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ENIKHA ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+img {
+    width: 85%;
+    max-width: 300px;
+    border-radius: 20px;
+    margin-top: 15px;
+    box-shadow: 0 0 20px pink;
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+    <h1>🎉 Happy Birthday ENIKHA ❤️</h1>
+
+    <p id="countdown"></p>
+
+    <button onclick="start()">Start Surprise 🎁</button>
+
+    <div id="main" class="hidden">
+        <img src="photo.jpg">
+
+        <p id="typing"></p>
+
+        <button onclick="showSecret()">Unlock Secret 💌</button>
+
+        <p id="secret" class="hidden">
+            💖 ENIKHA, tumi mur life or sobotke special person hoi...moi bisaru kebol tumi happy thaka najanu kio....val koi thakiba tumi kuwar dore ❤️  
+            Happy Birthday 🎂
+        </p>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// COUNTDOWN
+var birthday = new Date("April 16, 2026 00:00:00").getTime();
+
+setInterval(function() {
+    var now = new Date().getTime();
+    var d = birthday - now;
+
+    var days = Math.floor(d / (1000*60*60*24));
+    var hours = Math.floor((d/(1000*60*60)) % 24);
+
+    document.getElementById("countdown").innerHTML =
+        "⏳ " + days + " days " + hours + " hours left ❤️";
+}, 1000);
+
+// START
+function start() {
+    document.getElementById("main").classList.remove("hidden");
+    document.getElementById("music").play();
+    startTyping();
+    startFireworks();
+}
+
+// TYPING
+var text = "ENIKHA ❤️ Happy birth day suwa 12 ta bajiboloi atiyao 1 minit aseh oko ..tumi late ke sabo para but moi agote wish korisu oko again enjoy your day.. kotha khini pohi kiba mnt porise niki..koba dee... I love you sooo much  💖";
+var i = 0;
+
+function startTyping() {
+    function type() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 50);
+        }
+    }
+    type();
+}
+
+// SECRET
+function showSecret() {
+    document.getElementById("secret").classList.remove("hidden");
+}
+
+// FIREWORKS
+function startFireworks() {
+    var canvas = document.getElementById("fireworks");
+    var ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function firework() {
+        var x = Math.random() * canvas.width;
+        var y = Math.random() * canvas.height;
+
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI*2);
+        ctx.fill();
+    }
+
+    setInterval(firework, 80);
+}
+</script>
+
+</body>
+</html>
